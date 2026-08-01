@@ -16,7 +16,7 @@ backend:
     repository: ВАШ_ЛОГИН/todo-back
     tag: "latest"          # переопределяется в values-production.yaml (бампает CI на sha-<sha>)
   port: 3000
-  replicaCount: 2
+  replicaCount: 1          # single-node: 2 реплики сядут на ту же ноду + не влезают в 2 CPU с ArgoCD
   probes:
     health: /health        # у backend НЕТ префикса /api — роуты в корне
     ready: /ready
@@ -42,7 +42,7 @@ frontend:
     repository: ВАШ_ЛОГИН/todo-front
     tag: "latest"          # переопределяется в values-production.yaml
   port: 80
-  replicaCount: 2
+  replicaCount: 1          # single-node
   resources:
     requests:
       cpu: "50m"

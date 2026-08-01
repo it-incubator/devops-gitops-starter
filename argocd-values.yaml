@@ -38,6 +38,11 @@ redis-ha:
 
 redis:
   enabled: true
+  # Чарт по умолчанию тянет redis с ecr-public.aws.com — с бюджетных VPS туда часто
+  # нет сети (ImagePullBackOff). Берём redis с Docker Hub (он и так доступен для образов).
+  image:
+    repository: redis
+    tag: 8.2.3-alpine
   resources:
     requests: { cpu: "100m", memory: "128Mi" }
     limits: { cpu: "500m", memory: "256Mi" }
