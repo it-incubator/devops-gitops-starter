@@ -3,7 +3,8 @@
 #
 # postgres здесь НЕТ — он ставится вручную helm install (см. README, решение грилла 9).
 #
-# ЗАПОЛНИ: repoURL (SSH-адрес ТВОЕГО приватного gitops-репо).
+# ЗАПОЛНИ: repoURL (HTTPS-адрес ТВОЕГО ПУБЛИЧНОГО gitops-репо).
+# Репо публичный (секреты зашифрованы SOPS) — ArgoCD читает его по HTTPS без ключей.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -16,7 +17,7 @@ spec:
     name: in-cluster           # тот же кластер, где стоит ArgoCD
     namespace: default         # namespace приложения
   source:
-    repoURL: "git@github.com:ВАШ_ЛОГИН/devops-gitops.git"
+    repoURL: "https://github.com/ВАШ_ЛОГИН/devops-gitops.git"
     targetRevision: HEAD
     path: "helm/myapp"
     helm:
